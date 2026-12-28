@@ -1,0 +1,41 @@
+product_id,product_name,category,subcategory,brand,unit_size,price,cost_price,dietary_tags,meal_occasion,is_perishable
+FD-BAK-01,Whole Wheat Bread,Bakery,Bread,HarvestBake,400g,55.0,34.0,"Vegetarian,High-Fiber",Breakfast,1
+FD-BAK-02,Sourdough Loaf,Bakery,Bread,ArtisanOven,450g,140.0,82.0,"Vegetarian,Artisan",Breakfast,1
+FD-BAK-03,Butter Croissants (4pk),Bakery,Pastries,ArtisanOven,240g,180.0,105.0,Vegetarian,Breakfast,1
+FD-BAK-04,Burger Buns (6pk),Bakery,Buns,HarvestBake,300g,65.0,38.0,Vegetarian,Dinner,1
+FD-BAK-05,Chocolate Chip Cookies,Bakery,Cookies,SweetCrumb,200g,110.0,62.0,Vegetarian,Snack,0
+FD-BAK-06,Multigrain Bagels (4pk),Bakery,Bread,HarvestBake,360g,150.0,88.0,"Vegetarian,High-Fiber",Breakfast,1
+FD-DAI-01,Salted Table Butter,Dairy & Eggs,Butter,CreamValley,200g,120.0,80.0,"Vegetarian,Gluten-Free",Breakfast,1
+FD-DAI-02,Fresh Toned Milk,Dairy & Eggs,Milk,CreamValley,1L,68.0,48.0,"Vegetarian,Gluten-Free",Breakfast,1
+FD-DAI-03,Unsweetened Almond Milk,Dairy & Eggs,Plant Milk,NutriSip,1L,210.0,138.0,"Vegan,Gluten-Free,Organic",Breakfast,1
+FD-DAI-04,Farm Fresh Eggs (12pk),Dairy & Eggs,Eggs,GreenPasture,12 pcs,115.0,76.0,"High-Protein,Gluten-Free",Breakfast,1
+FD-DAI-05,Greek Yogurt Plain,Dairy & Eggs,Yogurt,CreamValley,400g,160.0,98.0,"Vegetarian,High-Protein,Gluten-Free",Breakfast,1
+FD-DAI-06,Aged Cheddar Cheese,Dairy & Eggs,Cheese,AlpineDairy,200g,240.0,155.0,"Vegetarian,Gluten-Free",Dinner,1
+FD-DAI-07,Grated Parmesan Cheese,Dairy & Eggs,Cheese,AlpineDairy,150g,270.0,172.0,"Vegetarian,Gluten-Free",Dinner,1
+FD-PRO-01,Organic Bananas,Fresh Produce,Fruits,FreshFields,1kg,75.0,46.0,"Vegan,Organic,Gluten-Free",Breakfast,1
+FD-PRO-02,Honeycrisp Apples,Fresh Produce,Fruits,OrchardGold,1kg,220.0,145.0,"Vegan,Gluten-Free",Snack,1
+FD-PRO-03,Ripe Avocados (2pk),Fresh Produce,Fruits,FreshFields,400g,260.0,170.0,"Vegan,Organic,Gluten-Free",Breakfast,1
+FD-PRO-04,Baby Spinach Pack,Fresh Produce,Vegetables,FreshFields,250g,85.0,50.0,"Vegan,Organic,Gluten-Free",Lunch,1
+FD-PRO-05,Vine Tomatoes,Fresh Produce,Vegetables,FreshFields,1kg,65.0,38.0,"Vegan,Gluten-Free",Dinner,1
+FD-PRO-06,Fresh Blueberries,Fresh Produce,Fruits,BerryBest,125g,245.0,160.0,"Vegan,Organic,Gluten-Free",Breakfast,1
+FD-PRO-07,Red Onions,Fresh Produce,Vegetables,FreshFields,1kg,55.0,32.0,"Vegan,Gluten-Free",Dinner,1
+FD-BEV-01,Arabica Ground Coffee,Beverages,Coffee,RoastCraft,250g,340.0,205.0,"Vegan,Gluten-Free",Breakfast,0
+FD-BEV-02,Assam Black Tea,Beverages,Tea,LeafGold,250g,195.0,118.0,"Vegan,Gluten-Free",Breakfast,0
+FD-BEV-03,Matcha Green Tea,Beverages,Tea,ZenLeaf,100g,320.0,190.0,"Vegan,Organic,Gluten-Free",Snack,0
+FD-BEV-04,Fresh Orange Juice,Beverages,Juice,CitrusPure,1L,165.0,102.0,"Vegan,Gluten-Free",Breakfast,1
+FD-BEV-05,Sparkling Lemon Soda (6pk),Beverages,Soda,FizzUp,1.5L,190.0,110.0,"Vegan,Gluten-Free",Snack,0
+FD-BEV-06,Classic Cola (6pk),Beverages,Soda,FizzUp,1.8L,210.0,122.0,"Vegan,Gluten-Free",Snack,0
+FD-BEV-07,Cold Brew Coffee Bottle,Beverages,Coffee,RoastCraft,300ml,130.0,74.0,"Vegan,Gluten-Free",Snack,1
+FD-SNK-01,Sea Salt Potato Chips,Snacks,Chips,CrunchCo,150g,70.0,38.0,"Vegan,Gluten-Free",Snack,0
+FD-SNK-02,Tortilla Corn Chips,Snacks,Chips,CrunchCo,200g,115.0,64.0,"Vegan,Gluten-Free",Snack,0
+FD-SNK-03,Chunky Tomato Salsa,Snacks,Dips,MesaFresh,300g,165.0,96.0,"Vegan,Gluten-Free",Snack,0
+FD-SNK-04,Roasted Almonds,Snacks,Nuts,NutriSip,250g,295.0,190.0,"Vegan,High-Protein,Gluten-Free",Snack,0
+FD-SNK-05,Dark Chocolate 70%,Snacks,Chocolate,CocoaCraft,100g,175.0,98.0,"Vegan,Gluten-Free",Snack,0
+FD-SNK-06,Classic Hummus Dip,Snacks,Dips,MesaFresh,200g,155.0,90.0,"Vegan,High-Protein,Gluten-Free",Snack,1
+FD-PAN-01,Mixed Fruit Jam,Pantry Staples,Spreads,OrchardGold,350g,145.0,84.0,"Vegan,Gluten-Free",Breakfast,0
+FD-PAN-02,Creamy Peanut Butter,Pantry Staples,Spreads,NutriSip,350g,195.0,118.0,"Vegan,High-Protein,Gluten-Free",Breakfast,0
+FD-PAN-03,Rolled Oats,Pantry Staples,Grains,HarvestBake,1kg,185.0,108.0,"Vegan,High-Fiber,Organic",Breakfast,0
+FD-PAN-04,Wildflower Raw Honey,Pantry Staples,Sweeteners,GreenPasture,300g,250.0,152.0,"Vegetarian,Organic,Gluten-Free",Breakfast,0
+FD-PAN-05,Durum Wheat Penne Pasta,Pantry Staples,Pasta,BellaTavola,500g,135.0,76.0,Vegan,Dinner,0
+FD-PAN-06,Basil Marinara Pasta Sauce,Pantry Staples,Sauces,BellaTavola,400g,190.0,112.0,"Vegan,Gluten-Free",Dinner,0
+FD-PAN-07,Extra Virgin Olive Oil,Pantry Staples,Oils,BellaTavola,500ml,540.0,350.0,"Vegan,Organic,Gluten-Free",Dinner,0

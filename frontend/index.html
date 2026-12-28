@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RetailIQ — Food Retail Analytics & ML Recommendation System</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">IQ</span>
+      <div>
+        <h1>RetailIQ <span class="brand-sub">Food & Grocery</span></h1>
+        <p class="tagline">Intelligent Retail Analytics, Sales Forecasting & ML Product Recommendations</p>
+      </div>
+    </div>
+    <nav class="nav-tabs" id="navTabs">
+      <button class="tab-btn active" data-tab="overview">Overview & Sales</button>
+      <button class="tab-btn" data-tab="recommendations">ML Recommendations</button>
+      <button class="tab-btn" data-tab="forecasting">Sales Forecasting</button>
+      <button class="tab-btn" data-tab="customers">Customer Behavior</button>
+      <button class="tab-btn" data-tab="catalog">Food Catalog</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ==================== 1. OVERVIEW & SALES ==================== -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="section-header">
+        <div>
+          <h2>Executive Food Retail Overview</h2>
+          <p>Analyze sales performance, top-selling food products, and category revenue trends.</p>
+        </div>
+        <div class="filter-bar">
+          <select id="overviewYear">
+            <option value="">All Years (2025–2026)</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+          </select>
+          <select id="overviewCategory">
+            <option value="ALL">All Food Categories</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid">
+        <div class="kpi-card"><span class="kpi-label">Total Revenue</span><strong id="kpiRevenue">—</strong><small id="kpiMargin">Margin —</small></div>
+        <div class="kpi-card"><span class="kpi-label">Total Orders</span><strong id="kpiOrders">—</strong><small id="kpiUnits">— units sold</small></div>
+        <div class="kpi-card"><span class="kpi-label">Avg Basket Value</span><strong id="kpiBasket">—</strong><small id="kpiItemsPerOrder">— items / order</small></div>
+        <div class="kpi-card"><span class="kpi-label">Active Customers</span><strong id="kpiCustomers">—</strong><small id="kpiCatalog">— food SKUs</small></div>
+        <div class="kpi-card highlight"><span class="kpi-label">Best-Selling Item</span><strong id="kpiBestName">—</strong><small id="kpiBestRev">—</small></div>
+      </div>
+
+      <div class="chart-grid-2">
+        <div class="card">
+          <h3>Monthly Revenue & Order Volume</h3>
+          <div id="chartMonthlySales" class="chart-box"></div>
+        </div>
+        <div class="card">
+          <h3>Revenue Share by Food Category</h3>
+          <div id="chartCategoryShare" class="chart-box"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Top 10 Best-Selling Food Products</h3>
+        <div id="chartBestSellers" class="chart-box-tall"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ML RECOMMENDATIONS ==================== -->
+    <section id="tab-recommendations" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>ML Product Recommendation Studio</h2>
+          <p>Market Basket Analysis ("Frequently Bought Together"), Collaborative Filtering, Content-Based & Hybrid recommendations.</p>
+        </div>
+      </div>
+
+      <div class="chart-grid-2">
+        <!-- Market Basket Cart Builder -->
+        <div class="card">
+          <div class="card-title-row">
+            <h3>1. Market Basket Analysis ("Frequently Bought Together")</h3>
+            <span class="pill">Association Rules</span>
+          </div>
+          <p class="muted">Select one or more food items in a shopper's basket to see what they are most likely to buy next (Support, Confidence & Lift).</p>
+
+          <div class="control-row">
+            <select id="basketProductSelect"></select>
+            <button class="btn-primary" id="btnAddToCart">+ Add to Cart</button>
+            <button class="btn-secondary" id="btnClearCart">Clear</button>
+          </div>
+
+          <div class="quick-presets">
+            <span>Quick examples:</span>
+            <button class="chip-btn" data-preset="FD-BAK-01">Bread</button>
+            <button class="chip-btn" data-preset="FD-PAN-05,FD-PAN-06">Pasta + Sauce</button>
+            <button class="chip-btn" data-preset="FD-BEV-01">Coffee</button>
+            <button class="chip-btn" data-preset="FD-SNK-02">Tortilla Chips</button>
+            <button class="chip-btn" data-preset="FD-PAN-03">Rolled Oats</button>
+          </div>
+
+          <div class="cart-box">
+            <span class="cart-label">Current Basket:</span>
+            <div id="cartChips" class="chip-list"></div>
+          </div>
+
+          <div id="basketMeta" class="meta-strip"></div>
+          <div id="basketRecList" class="rec-list"></div>
+        </div>
+
+        <!-- Personalized Customer Recommendations -->
+        <div class="card">
+          <div class="card-title-row">
+            <h3>2. Personalized Customer Recommendations</h3>
+            <span class="pill pill-blue">Collaborative + Content</span>
+          </div>
+          <p class="muted">Pick a customer to inspect their purchase history and generate ML recommendations using Hybrid, Collaborative, or Content-Based filtering.</p>
+
+          <div class="control-row">
+            <select id="customerSelect"></select>
+            <select id="recMethodSelect">
+              <option value="hybrid">Hybrid (Collab + Content + Basket)</option>
+              <option value="collaborative">Collaborative Filtering</option>
+              <option value="content">Content-Based Filtering</option>
+            </select>
+          </div>
+
+          <div id="customerProfileBox" class="profile-strip"></div>
+          <div class="sub-label">Recent Favorite Purchases:</div>
+          <div id="customerHistoryChips" class="chip-list"></div>
+
+          <div class="sub-label" style="margin-top: 14px;">Recommended Food Items:</div>
+          <div id="customerRecList" class="rec-list"></div>
+        </div>
+      </div>
+
+      <!-- Content-Based Similar Items + Top Association Rules -->
+      <div class="chart-grid-2">
+        <div class="card">
+          <h3>3. Top Storewide Association Rules (Support vs Confidence)</h3>
+          <div id="chartRulesScatter" class="chart-box"></div>
+        </div>
+        <div class="card">
+          <h3>Strongest Food Pairings Table</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>If Customer Buys</th>
+                  <th>Also Buys</th>
+                  <th>Confidence</th>
+                  <th>Lift</th>
+                  <th>Support</th>
+                </tr>
+              </thead>
+              <tbody id="rulesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SALES FORECASTING ==================== -->
+    <section id="tab-forecasting" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>ML Sales Forecasting</h2>
+          <p>Predict future monthly food revenue & unit demand using 5 Scikit-learn regression models.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="control-row wrap">
+          <div class="field">
+            <label for="forecastScope">Target Category / Store</label>
+            <select id="forecastCategory">
+              <option value="ALL">Entire Food Store</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="forecastProduct">Or Specific Product</label>
+            <select id="forecastProduct">
+              <option value="">(Use Category / Store)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="forecastModel">ML Model</label>
+            <select id="forecastModel">
+              <option value="ridge">Ridge Regression (L2)</option>
+              <option value="linear">Multiple Linear Regression</option>
+              <option value="lasso">Lasso Regression (L1)</option>
+              <option value="random_forest">Random Forest Regressor</option>
+              <option value="decision_tree">Decision Tree Regressor</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="forecastHorizon">Horizon (Months)</label>
+            <select id="forecastHorizon">
+              <option value="3">3 Months</option>
+              <option value="6" selected>6 Months</option>
+              <option value="9">9 Months</option>
+              <option value="12">12 Months</option>
+            </select>
+          </div>
+          <button class="btn-primary" id="btnRunForecast" style="align-self: flex-end;">Run Forecast</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="forecastKpis">
+        <div class="kpi-card highlight"><span class="kpi-label">Projected Revenue</span><strong id="fcProjected">—</strong><small id="fcTarget">—</small></div>
+        <div class="kpi-card"><span class="kpi-label">Model MAE</span><strong id="fcMae">—</strong><small>Mean Absolute Error</small></div>
+        <div class="kpi-card"><span class="kpi-label">Model RMSE</span><strong id="fcRmse">—</strong><small>Root Mean Squared Error</small></div>
+        <div class="kpi-card"><span class="kpi-label">Model R² Score</span><strong id="fcR2">—</strong><small>Holdout Test Fit</small></div>
+      </div>
+
+      <div class="chart-grid-2">
+        <div class="card">
+          <h3>Historical Sales vs ML Forecast</h3>
+          <div id="chartForecast" class="chart-box"></div>
+        </div>
+        <div class="card">
+          <h3>Model Comparison (Holdout RMSE & R²)</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>MAE (₹)</th>
+                  <th>RMSE (₹)</th>
+                  <th>R²</th>
+                </tr>
+              </thead>
+              <tbody id="modelCompareBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. CUSTOMER BEHAVIOR ==================== -->
+    <section id="tab-customers" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Customer Shopping Behavior</h2>
+          <p>Understand customer segments, weekly shopping peaks, basket sizes, and loyal shoppers.</p>
+        </div>
+      </div>
+
+      <div class="chart-grid-2">
+        <div class="card">
+          <h3>Revenue & Avg Basket by Customer Segment</h3>
+          <div id="chartSegments" class="chart-box"></div>
+        </div>
+        <div class="card">
+          <h3>Shopping Volume by Day of Week</h3>
+          <div id="chartDayOfWeek" class="chart-box"></div>
+        </div>
+      </div>
+
+      <div class="chart-grid-2">
+        <div class="card">
+          <h3>Basket Size Distribution</h3>
+          <div id="chartBasketDist" class="chart-box"></div>
+        </div>
+        <div class="card">
+          <h3>Top Loyal Customers</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Segment</th>
+                  <th>Orders</th>
+                  <th>Lifetime Spend</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="topCustomersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. FOOD CATALOG ==================== -->
+    <section id="tab-catalog" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Food Product Catalog</h2>
+          <p>Search and filter all food items, or jump directly to their ML recommendations.</p>
+        </div>
+        <div class="filter-bar">
+          <input type="text" id="catalogSearch" placeholder="Search food, brand..." />
+          <select id="catalogCategory">
+            <option value="ALL">All Categories</option>
+          </select>
+          <select id="catalogDietary">
+            <option value="">All Dietary Tags</option>
+            <option value="Vegan">Vegan</option>
+            <option value="Vegetarian">Vegetarian</option>
+            <option value="Organic">Organic</option>
+            <option value="Gluten-Free">Gluten-Free</option>
+            <option value="High-Protein">High-Protein</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Brand & Size</th>
+                <th>Price</th>
+                <th>Dietary Tags</th>
+                <th>Units Sold</th>
+                <th>Revenue</th>
+                <th>ML Action</th>
+              </tr>
+            </thead>
+            <tbody id="catalogTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    RetailIQ Food Analytics & Recommendation System — Powered by Python, SQLite, Scikit-learn & Plotly
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
