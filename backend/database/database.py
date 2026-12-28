@@ -6,6 +6,7 @@ orders, order_items, and ML predictions.
 import os
 import shutil
 import sqlite3
+import tempfile
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -13,13 +14,23 @@ DATA_DIR = BASE_DIR / "data"
 DB_PATH = DATA_DIR / "retailiq_food.db"
 
 
+_DB_INITIALIZED = False
+
+
 def _resolve_db_path(db_path: Path = None) -> Path:
-    """Use /tmp copy on read-only serverless environments (e.g. Vercel)."""
+    """Use temp directory copy on read-only serverless environments (e.g. Vercel), auto-seeding if missing."""
+    global _DB_INITIALIZED
     target = Path(db_path) if db_path else DB_PATH
     if os.environ.get("VERCEL") and db_path is None:
-        tmp_db = Path("/tmp/retailiq_food.db")
-        if not tmp_db.exists() and target.exists():
-            shutil.copy2(target, tmp_db)
+        tmp_db = Path(tempfile.gettempdir()) / "retailiq_food.db"
+        if not _DB_INITIALIZED:
+            if not tmp_db.exists() or tmp_db.stat().st_size == 0:
+                if target.exists() and target.stat().st_size > 0:
+                    shutil.copy2(target, tmp_db)
+                else:
+                    from backend.database.seed_data import seed_all
+                    seed_all(db_path=tmp_db, export_csv=False)
+            _DB_INITIALIZED = True
         return tmp_db
     return target
 

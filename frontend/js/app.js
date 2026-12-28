@@ -602,4 +602,11 @@ async function initApp() {
   ]);
 }
 
-initApp().catch((err) => console.error("RetailIQ initialization failed:", err));
+initApp().catch((err) => {
+  console.error("RetailIQ initialization failed:", err);
+  const banner = document.createElement("div");
+  banner.style.cssText =
+    "background:#fee2e2;color:#991b1b;padding:12px 20px;border-radius:10px;margin-bottom:16px;font-weight:600;border:1px solid #fecaca;";
+  banner.textContent = `Unable to load RetailIQ API data (${err.message}). Check /api/health on your deployment.`;
+  document.querySelector("main.container")?.prepend(banner);
+});
