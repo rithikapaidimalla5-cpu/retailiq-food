@@ -74,10 +74,16 @@ class RetailIQFoodHandler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
 
-    def do_GET(self):
+    def _extract_route(self):
         parsed = urlparse(self.path)
-        path = unquote(parsed.path).rstrip("/") or "/"
         qs = parse_qs(parsed.query)
+        path = unquote(parsed.path).rstrip("/") or "/"
+        if "__route" in qs and qs["__route"]:
+            path = unquote(qs["__route"][0]).rstrip("/") or "/"
+        return path, qs
+
+    def do_GET(self):
+        path, qs = self._extract_route()
         try:
             if path.startswith("/api/"):
                 return self._handle_api_get(path, qs)
@@ -86,8 +92,7 @@ class RetailIQFoodHandler(BaseHTTPRequestHandler):
             return self._send_json({"error": str(exc)}, status=500)
 
     def do_POST(self):
-        parsed = urlparse(self.path)
-        path = unquote(parsed.path).rstrip("/")
+        path, _ = self._extract_route()
         try:
             body = self._read_json_body()
             return self._handle_api_post(path, body)
