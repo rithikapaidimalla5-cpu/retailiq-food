@@ -3,7 +3,7 @@
 const state = {
   products: [],
   customers: [],
-  cart: ["FD-BAK-01"], // Default: Whole Wheat Bread -> shows Butter/Jam/Eggs!
+  cart: ["KG-165"], // Default: Whole Milk (Kaggle Groceries dataset)
 };
 
 const fmtINR = (v) =>

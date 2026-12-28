@@ -133,7 +133,7 @@ def get_market_basket_recommendations(product_ids: List[str], top_n: int = 6) ->
     }
 
 
-def get_top_association_rules(min_support: float = 0.02, min_confidence: float = 0.25, limit: int = 20) -> list:
+def get_top_association_rules(min_support: float = 0.001, min_confidence: float = 0.05, limit: int = 20) -> list:
     """Mine top 1-to-1 food association rules across all orders."""
     products_map = _load_products_map()
     baskets = _load_baskets()

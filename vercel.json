@@ -2,7 +2,7 @@
   "outputDirectory": "frontend",
   "functions": {
     "api/index.py": {
-      "includeFiles": "data/retailiq_food.db",
+      "includeFiles": "data/**",
       "maxDuration": 30
     }
   },
